@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-02",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-08",
+  "observability": {
+    "enabled": true
+  },
+  // The notes live here, not in the Worker's memory: Cloudflare can run many
+  // isolates and recycle them at any time, so anything held in a variable
+  // would be invisible to the next request and gone after a restart.
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      "id": "55cf51109689407fa26def63d5deedae"
+    }
+  ]
+}
