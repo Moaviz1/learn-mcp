@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-03",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-09",
+  "observability": {
+    "enabled": true
+  },
+  // This step's own namespace. Step 02 keeps learn-mcp-step-02-notes, so the
+  // two servers never read or write each other's notes.
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      "id": "3ef2b9ef1f9b4f74b748f9ae5d476987"
+    }
+  ]
+}
