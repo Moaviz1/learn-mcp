@@ -1,0 +1,8 @@
+# Copy this file to .dev.vars and fill in a fresh secret.
+#
+# Generate one with: npx auth secret
+# Never commit .dev.vars; it is git-ignored for you.
+BETTER_AUTH_SECRET=replace-with-a-long-random-string
+# `wrangler dev` serves the Worker on this origin, so this is the URL Better
+# Auth must build its discovery and redirect URLs from while you test locally.
+BETTER_AUTH_URL=http://localhost:8787

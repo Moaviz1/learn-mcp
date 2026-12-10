@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-04",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-10",
+  // Better Auth imports `zod`, and parts of the MCP SDK import `zod/v4`.
+  // Bundling both entry points can leave the classic `lazy` helper running
+  // before its class is initialised ("ZodLazy is not a constructor"). Pointing
+  // every `zod/v4` import at the same `zod` entry removes the second copy.
+  "alias": {
+    "zod/v4": "zod"
+  },
+  "observability": {
+    "enabled": true
+  },
+  // Better Auth signs every token and builds every discovery URL from this
+  // origin, so it must be the public URL clients reach, not the Worker's
+  // internal name. `wrangler dev` overrides it with http://localhost:8787 from
+  // .dev.vars, because that is the origin the browser sees there.
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-04.moaviz-siddique.workers.dev"
+  },
+  // This step's own namespace. Step 03 keeps learn-mcp-step-03-notes, so the
+  // two servers never read or write each other's notes.
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      "id": "3c89030e336e454e88a0cd255b3b1ccb"
+    }
+  ],
+  // Auth data only: users, sessions, OAuth clients and tokens, companies and
+  // members. Business data never lives here; from step 5 it goes to Neon.
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-04-auth",
+      "database_id": "f7b8447b-e2da-4a9c-ac14-edd992178546"
+    }
+  ]
+}
